@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1 Deutsch | telc exam practice</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="a1.css">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<nav class="nav" aria-label="Screens">
+  <div class="nav-in">
+    <a href="#today" data-nav="today">Today</a>
+    <a href="#words" data-nav="words">Words</a>
+    <a href="#numbers" data-nav="numbers">Numbers</a>
+    <a href="#hoeren/1" data-nav="hoeren"><b class="mk">H</b>Hören</a>
+    <a href="#lesen/1" data-nav="lesen"><b class="mk">L</b>Lesen</a>
+    <a href="#schreiben/1" data-nav="schreiben"><b class="mk">S</b>Schreiben</a>
+    <a href="#sprechen/1" data-nav="sprechen"><b class="mk">Sp</b>Sprechen</a>
+    <a href="#mock" data-nav="mock">Mock</a>
+    <a href="#settings" data-nav="settings">Settings</a>
+  </div>
+</nav>
+<main id="view" tabindex="-1"></main>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="data/phrases.js"></script>
+<script src="data/words1.js"></script>
+<script src="data/words2.js"></script>
+<script src="data/hoeren.js"></script>
+<script src="data/lesen.js"></script>
+<script src="data/schreiben.js"></script>
+<script src="data/sprechen.js"></script>
+<script src="a1.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
