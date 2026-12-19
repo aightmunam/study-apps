@@ -106,7 +106,10 @@
 .s-more{margin-top:12px}
 
 /* dialog */
-.s-dlg{border:0;padding:0;background:transparent;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:var(--ink)}
+.s-dlg{border:0;padding:0;background:transparent;width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* Safari does not always make a modal dialog scroll, and 100vh is taller than the visible screen on iPhone.
+   The dialog scrolls itself, and the page behind it does not move. */
+html:has(.s-dlg[open]){overflow:hidden}
 .s-dlg::backdrop{background:color-mix(in srgb,#000 55%,transparent)}
 .s-dlg[open]{animation:s-dlg .3s var(--out)}
 @keyframes s-dlg{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
