@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leben in Deutschland | Berlin study guide</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="study.css">
+<script>try{if(localStorage.getItem('lid-en-v1')==='off')document.documentElement.classList.add('no-en')}catch(e){}</script>
+<style>
+:root{
+  --paper:#ffffff; --ink:#1b1915; --soft:#5b5b57; --line:#e1e1dc; --card:#f5f5f2;
+  --black:#1b1915; --red:#c4161c; --gold:#e8a913; --ok:#1d7a46; --bad:#c4161c;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --out:cubic-bezier(0.23,1,0.32,1); --io:cubic-bezier(0.77,0,0.175,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#15130f; --ink:#f1ece1; --soft:#a8a091; --line:#3a352c; --card:#1e1b16; --black:#f1ece1; --ok:#4cc07f; --bad:#ff5a5f}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans)}
+.stripe{height:8px;background:linear-gradient(90deg,#000 0 33.3%,#dd0000 33.3% 66.6%,#ffce00 66.6%)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 20px;scrollbar-width:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+nav a b{color:var(--red);font-weight:600;margin-right:4px}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--ink);background:var(--card)}}
+main{max-width:1040px;margin:0 auto;padding:0 20px 80px}
+section{padding:72px 0 8px;border-top:1px solid var(--line);display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 24px}
+section:first-of-type{border-top:0}
+.num{font:600 15px var(--serif);color:var(--red);padding-top:10px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(44px,7vw,84px);letter-spacing:-0.02em}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+h3{font-size:22px;margin:28px 0 10px}
+p.lede{font-size:19px;color:var(--soft);max-width:60ch;margin:12px 0 24px}
+.de{font-weight:650}
+.en{color:var(--soft)}
+.btn{display:inline-block;font:600 16px var(--sans);background:var(--red);color:#fff;border:0;border-radius:8px;padding:13px 20px;cursor:pointer;text-decoration:none;transition:transform .14s var(--out)}
+.btn:active{transform:scale(0.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost[aria-pressed="true"]{border-color:var(--ink)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--out),transform .5s var(--out)}
+.reveal.on{opacity:1;transform:none}
+
+/* hero */
+.hero{grid-template-columns:1fr;padding-top:56px}
+.boxes{display:grid;grid-template-columns:repeat(33,1fr);gap:4px;max-width:760px;margin:28px 0 8px}
+.boxes i{aspect-ratio:1/1.6;border-radius:3px;background:var(--line);transform:scaleY(.6);opacity:.5;transition:transform .4s var(--out),opacity .4s var(--out),background .4s}
+.boxes.on i{transform:none;opacity:1}
+.boxes.on i.pass{background:var(--gold)}
+.boxes i.state{outline:2px solid var(--red);outline-offset:1px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:10px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px;background:var(--gold)}
+.legend span.s::before{background:var(--line);outline:2px solid var(--red)}
+.legend span.g::before{background:var(--line)}
+
+/* nicht demo */
+.demo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:640px}
+.demo .q{font:600 21px var(--serif);margin-bottom:14px}
+.demo mark{background:transparent;color:inherit;border-radius:4px;padding:0 3px;transition:background .5s var(--out),color .5s}
+.demo.on mark{background:var(--red);color:#fff;transition-delay:.4s}
+.demo ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.demo li{padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;transition:opacity .4s var(--out),border-color .4s}
+.demo.on li.x{opacity:.35;transition-delay:1.1s}
+.demo.on li.y{border-color:var(--ok);transition-delay:1.4s}
+.demo li small{color:var(--soft);margin-left:6px}
+
+/* word chips */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:720px){.two{grid-template-columns:1fr} section{grid-template-columns:minmax(0,1fr)} .num{padding:0 0 6px}}
+.col{border-radius:12px;padding:18px;border:1px solid var(--line);background:var(--card)}
+.col h3{margin:0 0 12px;font-size:19px}
+.col.good h3{color:var(--ok)} .col.bad h3{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:5px 12px;font-size:15px;border:1.5px solid}
+.good .chip{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.bad .chip{border-color:color-mix(in srgb,var(--bad) 45%,transparent);text-decoration:line-through;text-decoration-color:var(--bad)}
+.chip .en{font-size:13px;margin-left:4px}
+
+/* timeline */
+.tl{position:relative;padding-left:34px;margin-top:20px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:6px;border-radius:3px;background:linear-gradient(#000 0 33%,#dd0000 33% 66%,#ffce00 66%)}
+.ev{position:relative;padding:0 0 22px}
+.ev::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.ev .y{font:600 26px var(--serif);display:inline-block;min-width:5.4ch}
+.ev .t{font-weight:650}
+.ev .e{display:block;color:var(--soft);font-size:15px}
+.era{font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:6px 0 12px}
+
+/* division */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+figure{margin:0;background:#fff;border-radius:12px;border:1px solid var(--line);padding:12px}
+figure img{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:#5d574c;margin-top:8px}
+.zones{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.zones li{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.zones b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--serif)}
+.ddr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ddr span{padding:6px 12px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;font-size:15px}
+
+/* state diagram */
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.diagram .node rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.diagram .node.hot rect{fill:var(--red);stroke:var(--red)}
+.diagram .node.hot text{fill:#fff}
+.diagram .node.gold rect{fill:var(--gold);stroke:var(--gold)}
+.diagram .node.gold text{fill:#1b1915}
+.diagram text{fill:var(--ink);font:600 15px var(--sans)}
+.diagram text.sm{font:13px var(--sans);fill:var(--soft)}
+.diagram .ar{fill:none;stroke:var(--soft);stroke-width:1.8;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1s var(--io)}
+.diagram.on .ar{stroke-dashoffset:0}
+.diagram .lab{opacity:0;transition:opacity .5s var(--out) .8s}
+.diagram.on .lab{opacity:1}
+.powers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media (max-width:720px){.powers{grid-template-columns:1fr}}
+.pw{border-radius:10px;padding:14px;border:1px solid var(--line);background:var(--card)}
+.pw h3{margin:0 0 6px;font:600 18px var(--serif)}
+.pw p{margin:0;font-size:15px}
+.no{margin-top:10px;font-size:15px}
+.no s{color:var(--bad)}
+
+/* flip cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.flip{perspective:900px;height:150px;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left}
+.flip .f{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s var(--io)}
+.flip[aria-pressed="true"] .f{transform:rotateY(180deg)}
+.flip .s{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background:var(--card)}
+.flip .s.b{transform:rotateY(180deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.flip .s .k{font-weight:650;font-size:15px}
+.flip .s small{color:var(--soft);font-size:13px}
+.flip .s.b .v{font:600 30px var(--serif);color:var(--gold);line-height:1.05}
+.flip .s.b small{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.hint{font-size:14px;color:var(--soft);margin:-4px 0 14px}
+
+/* offices */
+.office{display:grid;gap:8px}
+.office details{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.office summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.office summary::-webkit-details-marker{display:none}
+.office summary::after{content:"show";font-size:13px;color:var(--soft);flex:none;align-self:center}
+.office details[open] summary::after{content:"hide"}
+.office .a{padding:0 14px 12px;font:600 20px var(--serif);color:var(--red)}
+
+/* berlin */
+.berlin{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+@media (max-width:720px){.berlin{grid-template-columns:1fr}}
+.flag{width:100%;border-radius:6px;display:block;box-shadow:0 0 0 1px var(--line)}
+.facts{display:grid;gap:0;margin:0}
+.facts div{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft);font-size:15px}
+.facts dd{margin:0;font-weight:650}
+.facts dd .en{font-weight:400;font-size:14px;display:block}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:10px}
+.pics figure{position:relative}
+.pics .ans{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font:600 15px var(--sans);padding:4px 10px;border-radius:999px}
+
+.hero .btn{justify-self:start}
+footer{max-width:1040px;margin:0 auto;padding:24px 20px 60px;color:var(--soft);font-size:14px}
+
+/* English glosses. Each .en is the English meaning of a German term next to it.
+   The toggle hides them in sections 01 to 09 and the footer. Section 10 (#quiz) has its own hint ladder. */
+.en{transition:opacity .2s var(--out)}
+html.en-fade :is(main>section:not(#quiz),footer) .en{opacity:0}
+html.no-en :is(main>section:not(#quiz),footer) .en{display:none}
+.gl{font:400 17px var(--sans);letter-spacing:0;white-space:nowrap}
+h3 .gl{font-size:15px}
+.entog-w{position:sticky;right:0;margin-left:auto;flex:none;padding-left:10px;background:var(--paper);display:flex;align-items:center}
+.entog{font:600 14px var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer;white-space:nowrap;transition:transform .14s var(--out)}
+.entog b{font-weight:650;color:var(--red)}
+.entog[aria-pressed="false"] b{color:var(--soft)}
+.entog:active{transform:scale(0.97)}
+.entog:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.entog:hover{border-color:var(--ink)}}
+.demo .qen{display:block;font:400 15px/1.4 var(--sans);margin-top:4px}
+.demo li .en{margin-left:6px;font-size:14px}
+.ev .tt{display:block;font-size:15px;font-style:italic}
+.era .en{display:block;font:400 13px var(--sans);letter-spacing:0;text-transform:none;margin-top:2px}
+.zones .en{font-size:15px}
+.ddr span{display:inline-flex;flex-direction:column;line-height:1.3}
+.ddr .en{color:color-mix(in srgb,#fff 82%,transparent);font-weight:400;font-size:13px}
+.pw .en{font-size:14px}
+.flip .s .en{display:block;line-height:1.3}
+.flip .s.b .v{display:block}
+.flip .s.b .en{margin-top:4px;color:color-mix(in srgb,var(--paper) 80%,transparent);font-size:14px}
+.office .a .en{display:block;font:400 15px var(--sans);color:var(--soft);margin-top:2px}
+.pics figcaption>*{display:block}
+.diagram text.en{font:400 12px var(--sans);fill:var(--soft)}
+.diagram .node.hot text.en{fill:color-mix(in srgb,#fff 85%,transparent)}
+.diagram .node.gold text.en{fill:#4a3d1c}
+/* votes to seats strip (example numbers) */
+.seats{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.seats h3{margin:0 0 2px;font-size:21px}
+.seats .ex{font-size:14px;color:var(--soft);margin:0 0 14px}
+.seats .stp{font-weight:650;font-size:15px;margin:0 0 8px}
+.seats .stp i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 13px var(--serif);margin-right:6px}
+.seats .stp .en,.seats .nt .en,.seats .grp .en,.seats .brk .en{display:block;font-weight:400;font-size:13px}
+.votes{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.2em;column-gap:10px;row-gap:6px;align-items:center;font-size:15px;padding-top:20px}
+.votes .row{display:contents}
+.votes .tr{grid-column:2;height:18px;position:relative}
+.votes .bar{display:block;height:100%;background:var(--ink);border-radius:3px;transform-origin:left;transform:scaleX(0);transition:transform .6s var(--out),opacity .4s var(--out)}
+.votes .v{text-align:right;font-variant-numeric:tabular-nums}
+.votes .row.out .p,.votes .row.out .v{color:var(--soft)}
+.votes{position:relative}
+.votes .hl{position:absolute;top:20px;bottom:0;left:calc(4.6em + 10px);right:calc(3.2em + 10px);pointer-events:none}
+.votes .hl::before{content:"";position:absolute;top:-6px;bottom:-6px;left:12.5%;width:3px;margin-left:-1px;background:var(--gold);border-radius:2px}
+.votes .hl b{position:absolute;top:-24px;left:12.5%;transform:translateX(-50%);font-size:13px;white-space:nowrap}
+.votes.on .bar{transform:scaleX(1)}
+.votes .tr{transition:opacity .4s var(--out) .8s,transform .4s var(--out) .8s}
+.votes.on .row.out .tr{opacity:.35;transform:translateY(4px)}
+.seats .nt{font-size:15px;margin:14px 0 0}
+.seats .nt+.nt{margin-top:6px}
+.seats .s2{margin-top:22px}
+.hemi{display:flex;gap:12px}
+.hemi .side{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hemi .gov{flex:13}.hemi .opp{flex:6;min-width:min-content}
+@media (max-width:480px){.hemi{gap:8px}.hemi .brk{padding:8px 6px;font-size:14px}}
+.hemi .brk{font-size:15px;font-weight:650;padding:8px 10px;border:2px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .4s var(--out),transform .4s var(--out);transition-delay:.55s}
+.hemi .gov .brk{border-color:var(--red)}
+.hemi .opp .brk{border-color:var(--soft)}
+.hemi .grps{display:flex;gap:6px}
+.hemi .grp{min-width:0;font-size:14px;font-weight:650}
+.hemi .brk small{display:block;font-weight:400;font-size:14px}
+.hemi .sf{display:block;font-weight:400;font-size:13px}
+.hemi .bl{display:flex;gap:3px;margin-bottom:5px}
+.hemi .bl i{flex:1;height:22px;border-radius:3px;background:var(--red);opacity:0;transform:scale(.95);transition:opacity .3s var(--out),transform .3s var(--out)}
+.hemi .opp .bl i{background:var(--soft)}
+.hemi.on .bl i,.hemi.on .brk{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal,.boxes i{transform:none!important}
+  .flip .f{transition:none}
+  .diagram .ar{stroke-dashoffset:0;transition:none}
+  .seats *{transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<nav aria-label="Chapters"><div class="in">
+  <a href="#nicht"><b>1</b>Spot “nicht”</a>
+  <a href="#rule"><b>2</b>Golden rule</a>
+  <a href="#time"><b>3</b>Timeline</a>
+  <a href="#split"><b>4</b>Divided Germany</a>
+  <a href="#state"><b>5</b>Who does what</a>
+  <a href="#numbers"><b>6</b>Numbers</a>
+  <a href="#office"><b>7</b>Which office</a>
+  <a href="#berlin"><b>8</b>Berlin</a>
+  <a href="#pics"><b>9</b>Picture questions</a>
+  <a href="#quiz"><b>10</b>Practice</a>
+  <span class="entog-w"><button type="button" class="entog" id="entog" aria-pressed="true" title="Show or hide the English meanings in chapters 1 to 9">English: <b>on</b></button></span>
+</div></nav>
+
+<main>
+<section class="hero">
+  <h1>Pass with 17 of 33.</h1>
+  <p class="lede">You don’t need fluent German. You need the key words. Look at them here, then practice with all 460 real questions (300 general + 10 for each state).</p>
+  <a class="btn" href="#quiz">Start a practice round</a>
+  <div class="boxes" id="boxes" aria-label="33 exam questions, 17 correct answers needed"></div>
+  <div class="legend"><span>17 correct = pass</span><span class="g">30 general questions</span><span class="s">3 Berlin questions</span></div>
+</section>
+
+<section id="nicht">
+  <div class="num">01</div>
+  <div>
+    <h2>Find “nicht” first <span class="en gl">(nicht = not)</span></h2>
+    <p class="lede">Many questions ask for the <b>wrong</b> thing. Before you read anything else, look for <span class="de">nicht · kein · keine</span> <span class="en">(all mean “not” or “no”)</span>. If you see one, pick the answer that does <b>not</b> fit.</p>
+    <div class="demo reveal" id="demo">
+      <div class="q">Welches Land war <mark>keine</mark> „Alliierte Besatzungsmacht“ in Deutschland?<span class="en qen">Which country was <b>not</b> an “Allied occupying power” in Germany?</span></div>
+      <ol>
+        <li class="x">Sowjetunion <span class="en">Soviet Union</span> <small>was a zone</small></li>
+        <li class="y">Japan <small>never a zone → this is the answer</small></li>
+        <li class="x">USA <small>was a zone</small></li>
+        <li class="x">Frankreich <span class="en">France</span> <small>was a zone</small></li>
+      </ol>
+    </div>
+    <h3>Other question words</h3>
+    <div class="chips">
+      <span class="chip" style="border-color:var(--line)"><b>Wer?</b><span class="en">who</span></span>
+      <span class="chip" style="border-color:var(--line)"><b>Wann? / In welchem Jahr?</b><span class="en">when / in which year → a date</span></span>
+      <span class="chip" style="border-color:var(--line)"><b>Wie viele?</b><span class="en">how many → a number</span></span>
+      <span class="chip" style="border-color:var(--line)"><b>Wo? / Wohin?</b><span class="en">where / where to → usually an office</span></span>
+      <span class="chip" style="border-color:var(--line)"><b>darf</b><span class="en">is allowed</span></span>
+      <span class="chip" style="border-color:var(--line)"><b>muss</b><span class="en">must</span></span>
+      <span class="chip" style="border-color:var(--line)"><b>verboten</b><span class="en">forbidden</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="rule">
+  <div class="num">02</div>
+  <div>
+    <h2>The golden rule</h2>
+    <p class="lede">For questions about rights, family, work and daily life, pick the answer that is <b>fair, free, equal and legal</b>. This alone answers about a third of the test.</p>
+    <div class="two reveal">
+      <div class="col good"><h3>Right answers sound like this</h3><div class="chips">
+        <span class="chip">frei<span class="en">free</span></span><span class="chip">gleich<span class="en">equal</span></span>
+        <span class="chip">alle / jeder<span class="en">all / everyone</span></span><span class="chip">ohne Zwang<span class="en">without force</span></span>
+        <span class="chip">geheim<span class="en">secret (vote)</span></span><span class="chip">Gesetz / Gericht<span class="en">law / court</span></span>
+        <span class="chip">Antrag stellen<span class="en">apply</span></span><span class="chip">anmelden<span class="en">register</span></span>
+        <span class="chip">Widerspruch<span class="en">objection</span></span><span class="chip">respektieren<span class="en">respect</span></span>
+        <span class="chip">Meinungsfreiheit<span class="en">free speech</span></span>
+      </div></div>
+      <div class="col bad"><h3>Wrong answers sound like this</h3><div class="chips">
+        <span class="chip">schlagen<span class="en">hit</span></span><span class="chip">zwingen<span class="en">force</span></span>
+        <span class="chip">nur Männer<span class="en">only men</span></span><span class="chip">nur Deutsche<span class="en">only Germans</span></span>
+        <span class="chip">Zensur<span class="en">censorship</span></span><span class="chip">Selbstjustiz<span class="en">vigilante justice</span></span>
+        <span class="chip">Privatpolizei<span class="en">private police</span></span><span class="chip">Diktatur<span class="en">dictatorship</span></span>
+      </div></div>
+    </div>
+    <p class="hint" style="margin-top:14px">Exception: in history questions about 1933–1945 or the DDR <span class="en">(GDR, East Germany)</span>, “Diktatur” <span class="en">(dictatorship)</span> is often the right answer.</p>
+  </div>
+</section>
+
+<section id="time">
+  <div class="num">03</div>
+  <div>
+    <h2>The timeline</h2>
+    <p class="lede">Date questions are free points. The line below is in the flag colors: black for the Nazi years, red for the divided country, gold for unity.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section id="split">
+  <div class="num">04</div>
+  <div>
+    <h2>Divided Germany</h2>
+    <p class="lede">After 1945 four winners split Germany into zones. This exact map is in the exam. Learn the order: <b>1 GB · 2 Soviet · 3 USA · 4 France</b>.</p>
+    <div class="split reveal">
+      <figure><img src="img/q26.48d9065a.png" alt="Official exam map of the four occupation zones, numbered 1 to 4"><figcaption>The map from the official catalog.</figcaption></figure>
+      <div>
+        <ul class="zones">
+          <li><b>1</b><div><span class="de">Großbritannien</span> <span class="en">Great Britain · north-west</span></div></li>
+          <li><b>2</b><div><span class="de">Sowjetunion</span> <span class="en">Soviet Union · east → became the DDR (GDR)</span></div></li>
+          <li><b>3</b><div><span class="de">USA</span> <span class="en">south</span></div></li>
+          <li><b>4</b><div><span class="de">Frankreich</span> <span class="en">France · south-west</span></div></li>
+        </ul>
+        <p class="hint" style="margin-top:12px">Not an occupying power: <span class="de">Japan</span>. Berlin was split into <b>4 sectors</b>.</p>
+        <h3>The 5 former DDR states <span class="en gl">(GDR, East Germany)</span></h3>
+        <div class="ddr"><span>Brandenburg</span><span>Mecklenburg-Vorpommern<small class="en">Mecklenburg-Western Pomerania</small></span><span>Sachsen<small class="en">Saxony</small></span><span>Sachsen-Anhalt<small class="en">Saxony-Anhalt</small></span><span>Thüringen<small class="en">Thuringia</small></span></div>
+        <p class="hint" style="margin-top:10px">They <span class="de">traten bei</span> <span class="en">(joined)</span> the Bundesrepublik <span class="en">(Federal Republic)</span> in 1990 and so joined the EU. Not a German state: <span class="de">Elsass-Lothringen</span> <span class="en">(Alsace-Lorraine)</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="state">
+  <div class="num">05</div>
+  <div>
+    <h2>Who does what</h2>
+    <p class="lede">Follow the arrows. Almost every politics question is one arrow in this picture.</p>
+    <div class="diagram" id="diagram">
+      <svg viewBox="0 0 760 490" role="img" aria-label="Diagram: the people elect the Bundestag; the Bundestag elects the chancellor; the Bundesversammlung elects the president; the president appoints the ministers; the states act through the Bundesrat">
+        <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" style="color:var(--soft)"/></marker></defs>
+        <!-- arrows -->
+        <path class="ar" d="M250 408 L250 302" marker-end="url(#m)"/>
+        <path class="ar" d="M250 236 L250 168" marker-end="url(#m)"/>
+        <path class="ar" d="M560 236 L560 168" marker-end="url(#m)"/>
+        <path class="ar" d="M490 112 L330 112" marker-end="url(#m)"/>
+        <path class="ar" d="M580 408 L580 302" marker-end="url(#m)"/>
+        <path class="ar" d="M340 268 L470 268" marker-end="url(#m)" style="stroke-dasharray:6 5"/>
+        <!-- labels: German line, then the English line (class en) -->
+        <g class="lab">
+          <text class="sm" x="262" y="330">wählt alle 4 Jahre</text><text class="sm" x="262" y="346">(Erst- und Zweitstimme)</text>
+          <text class="en" x="262" y="366">elects every 4 years</text><text class="en" x="262" y="381">(first and second vote)</text>
+          <text class="sm" x="262" y="198">wählt</text><text class="en" x="262" y="214">elects</text>
+          <text class="sm" x="572" y="198">wählt</text><text class="en" x="572" y="214">elects</text>
+          <text class="sm" x="410" y="84" text-anchor="middle">schlägt vor,</text><text class="sm" x="410" y="101" text-anchor="middle">ernennt Minister</text>
+          <text class="en" x="410" y="130" text-anchor="middle">proposes,</text><text class="en" x="410" y="145" text-anchor="middle">appoints ministers</text>
+          <text class="sm" x="592" y="330">jede Landesregierung</text><text class="sm" x="592" y="346">schickt Vertreter</text>
+          <text class="en" x="592" y="366">each state government</text><text class="en" x="592" y="381">sends representatives</text>
+          <text class="sm" x="405" y="258" text-anchor="middle">machen Gesetze</text><text class="en" x="405" y="287" text-anchor="middle">make laws</text>
+        </g>
+        <!-- nodes -->
+        <g class="node"><rect x="140" y="410" width="220" height="64" rx="10"/><text x="250" y="437" text-anchor="middle">Das Volk  (ab 18)</text><text class="en" x="250" y="458" text-anchor="middle">the people (from age 18)</text></g>
+        <g class="node"><rect x="470" y="410" width="220" height="64" rx="10"/><text x="580" y="437" text-anchor="middle">16 Bundesländer</text><text class="en" x="580" y="458" text-anchor="middle">16 federal states</text></g>
+        <g class="node hot"><rect x="160" y="236" width="180" height="64" rx="10"/><text x="250" y="263" text-anchor="middle">Bundestag</text><text class="en" x="250" y="284" text-anchor="middle">federal parliament</text></g>
+        <g class="node"><rect x="470" y="236" width="220" height="64" rx="10"/><text x="580" y="263" text-anchor="middle">Bundesrat</text><text class="en" x="580" y="284" text-anchor="middle">Federal Council</text></g>
+        <g class="node gold"><rect x="150" y="66" width="180" height="100" rx="10"/><text x="240" y="94" text-anchor="middle">Bundeskanzler</text><text class="en" x="240" y="111" text-anchor="middle">federal chancellor</text><text x="240" y="140" text-anchor="middle" style="font-weight:400;font-size:13px">Friedrich Merz</text></g>
+        <g class="node"><rect x="490" y="66" width="200" height="100" rx="10"/><text x="590" y="94" text-anchor="middle">Bundespräsident</text><text class="en" x="590" y="111" text-anchor="middle">federal president</text><text x="590" y="136" text-anchor="middle" class="sm">Staatsoberhaupt</text><text class="en" x="590" y="152" text-anchor="middle">head of state</text></g>
+        <text class="sm" x="590" y="18" text-anchor="middle">gewählt von der Bundesversammlung</text><text class="en" x="590" y="34" text-anchor="middle">elected by the Federal Convention</text><text class="sm" x="590" y="52" text-anchor="middle">(not by the people)</text>
+      </svg>
+    </div>
+    <div class="seats" id="seats">
+      <h3>Von Stimmen zu Sitzen <span class="en gl">from votes to seats</span></h3>
+      <p class="ex">Beispiel <span class="en">(example numbers, not a real election)</span></p>
+      <p class="stp"><i>1</i>Zweitstimmen <span class="en">second votes</span></p>
+      <div class="votes" role="img" aria-label="Example: Partei A 40 %, B 30 %, C 25 %, D 3 %, E 2 %. A gold line marks 5 %.">
+        <span class="hl" aria-hidden="true"><b>5 %</b></span>
+        <span class="row"><span class="p">Partei A</span><span class="tr"><span class="bar" style="width:100%"></span></span><span class="v">40 %</span></span>
+        <span class="row"><span class="p">Partei B</span><span class="tr"><span class="bar" style="width:75%;transition-delay:.06s"></span></span><span class="v">30 %</span></span>
+        <span class="row"><span class="p">Partei C</span><span class="tr"><span class="bar" style="width:62.5%;transition-delay:.12s"></span></span><span class="v">25 %</span></span>
+        <span class="row out"><span class="p">Partei D</span><span class="tr"><span class="bar" style="width:7.5%"></span></span><span class="v">3 %</span></span>
+        <span class="row out"><span class="p">Partei E</span><span class="tr"><span class="bar" style="width:5%"></span></span><span class="v">2 %</span></span>
+      </div>
+      <p class="nt">Partei A hat <b>die meisten Stimmen</b> und gewinnt die Wahl. <span class="en">A has the most votes and wins the election.</span></p>
+      <p class="nt"><span class="de">5 %-Hürde</span>: Mindestanteil, um ins Parlament zu kommen. D und E bekommen <b>keine Sitze</b>. <span class="en">5 % hurdle: the minimum share to get into parliament. D and E get no seats.</span></p>
+      <p class="nt">Warum? Viele kleine Parteien erschweren die Regierungsbildung. <span class="en">Why? Too many small parties make it hard to form a government.</span></p>
+      <p class="stp s2"><i>2</i>Sitze im Bundestag: mehr Zweitstimmen, mehr Sitze <span class="en">seats in the Bundestag: more second votes, more seats</span></p>
+      <div class="hemi" role="img" aria-label="Example seats: Fraktion A and Fraktion C together have more than half and form the Koalition, the Regierung. Fraktion B is the Opposition.">
+        <div class="side gov">
+          <div class="brk">Koalition = Regierung<small>zusammen mehr als die Hälfte der Sitze</small><span class="en">coalition: together more than half of the seats</span></div>
+          <div class="grps">
+            <div class="grp" style="flex:8"><span class="bl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Fraktion A<small class="sf">stärkste Fraktion <span class="en">(strongest group)</span></small></div>
+            <div class="grp" style="flex:5"><span class="bl"><i></i><i></i><i></i><i></i><i></i></span>Fraktion C</div>
+          </div>
+        </div>
+        <div class="side opp">
+          <div class="brk">Opposition<small>alle anderen</small><span class="en">everyone not in the government</span></div>
+          <div class="grps"><div class="grp" style="flex:1"><span class="bl"><i></i><i></i><i></i><i></i><i></i><i></i></span>Fraktion B</div></div>
+        </div>
+      </div>
+      <p class="nt"><span class="de">Fraktion</span> = die Abgeordneten einer Partei im Parlament. <span class="en">parliamentary group: the members of one party in parliament</span></p>
+      <p class="nt">Abgeordnete wechseln die Fraktion: die Regierung kann ihre Mehrheit verlieren. <span class="en">Change Fraktion, and the government can lose its majority.</span></p>
+    </div>
+    <div class="powers reveal">
+      <div class="pw"><h3>Legislative <span class="en gl">legislature</span></h3><p><span class="de">Bundestag + Bundesrat</span> <span class="en">(federal parliament + Federal Council)</span><br><span class="en">make the laws</span></p></div>
+      <div class="pw"><h3>Exekutive <span class="en gl">executive</span></h3><p><span class="de">Regierung, Polizei</span> <span class="en">(government, police)</span><br><span class="en">carry out the laws</span></p></div>
+      <div class="pw"><h3>Judikative <span class="en gl">judiciary</span></h3><p><span class="de">Gerichte, Richter</span> <span class="en">(courts, judges)</span><br><span class="en">judge. Top court: Bundesverfassungsgericht (Federal Constitutional Court)</span></p></div>
+    </div>
+    <p class="no">Not a state power: <s>Presse</s> <span class="en">(press)</span>, <s>Direktive</s> <span class="en">(directive)</span>. Not a constitutional body: <s>Bürgerversammlung</s> <span class="en">(citizens’ assembly)</span>. You can <b>not</b> vote directly for the <span class="de">Bundespräsident</span> <span class="en">(federal president)</span>.</p>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="num">06</div>
+  <div>
+    <h2>Numbers to know</h2>
+    <p class="lede">Say the answer out loud, then tap the card to check.</p>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section id="office">
+  <div class="num">07</div>
+  <div>
+    <h2>Which office?</h2>
+    <p class="lede">“Wo? / Wohin?” questions almost always want an office. Guess first, then open the row.</p>
+    <div class="office" id="offices"></div>
+  </div>
+</section>
+
+<section id="berlin">
+  <div class="num">08</div>
+  <div>
+    <h2>Berlin: your 3 state questions</h2>
+    <p class="lede">The exam takes 3 questions from these 10 facts. Learn all 10.</p>
+    <div class="berlin reveal">
+      <div>
+        <svg class="flag" viewBox="0 0 250 150" role="img" aria-label="Berlin flag: red, white, red stripes">
+          <rect width="250" height="150" fill="#fff"/><rect width="250" height="30" fill="#dd0000"/><rect y="120" width="250" height="30" fill="#dd0000"/>
+          <text x="125" y="80" text-anchor="middle" style="font:600 16px var(--sans);fill:#1b1915">weiß-rot</text>
+          <text class="en" x="125" y="100" text-anchor="middle" style="font:400 13px var(--sans);fill:#5b5b57">white-red</text>
+        </svg>
+        <p class="hint" style="margin-top:10px">The flag shows a black bear in the middle. In the exam the answer is <span class="de">weiß-rot</span> <span class="en">(white-red)</span>.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Coat of arms (Wappen)</dt><dd>black bear · picture <b>4</b></dd></div>
+        <div><dt>Where on the map</dt><dd>red spot in the east · picture <b>4</b></dd></div>
+        <div><dt>Flag colors</dt><dd>weiß-rot<span class="en">white-red</span></dd></div>
+        <div><dt>A Berlin Bezirk (district)</dt><dd>Pankow</dd></div>
+        <div><dt>Head of government</dt><dd>Regierender Bürgermeister<span class="en">governing mayor</span></dd></div>
+        <div><dt>State parliament elected for</dt><dd>5 Jahre<span class="en">5 years</span></dd></div>
+        <div><dt>Local vote (Bezirksverordnetenversammlung) from</dt><dd>16</dd></div>
+        <div><dt>City-state (Stadtstaat)?</dt><dd>Berlin (also Hamburg, Bremen)</dd></div>
+        <div><dt>Senator Berlin does <b>not</b> have</dt><dd>Senator für Außenbeziehungen<span class="en">senator for external relations</span></dd></div>
+        <div><dt>Political information</dt><dd>Landeszentrale für politische Bildung<span class="en">state center for political education</span></dd></div>
+      </dl>
+    </div>
+    <div class="split" style="margin-top:20px">
+      <figure><img src="img/qbl1.83065446.jpeg" alt="Exam picture: four coats of arms, Berlin is number 4"><figcaption>Wappen <span class="en">(coat of arms)</span>: Berlin is <b>4</b> (the bear).</figcaption></figure>
+      <figure><img src="img/qbl10.70634ae6.jpeg" alt="Exam picture: map of Germany with 4 marked states, Berlin is number 4"><figcaption>Map: Berlin is <b>4</b> (inside Brandenburg, in the east).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pics">
+  <div class="num">09</div>
+  <div>
+    <h2>Picture questions</h2>
+    <p class="lede">The answer is just a number, so remember what the right picture looks like.</p>
+    <div class="pics" id="picgrid"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="num">10</div>
+  <div>
+    <h2>Practice</h2>
+    <p class="lede">Real exam questions with spaced review. Keys <b>1-4</b> pick, <b>Enter</b> confirms and goes on. Stuck? Take one hint at a time.</p>
+    <div id="study" class="s-app"><p class="s-small">Loading questions…</p></div>
+  </div>
+</section>
+</main>
+<footer>Questions and pictures: official BAMF catalog “Leben in Deutschland” <span class="en">(Life in Germany)</span> (version of 26.05.2025). Translations and context notes are machine-made: use them to understand, but answer from the German. Unofficial study aid, not affiliated with BAMF.</footer>
+
+<script src="questions-all.js"></script>
+<script src="words.js"></script>
+<script src="study.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+
+// hero boxes
+const bx=$('#boxes');
+for(let i=0;i<33;i++){const b=document.createElement('i');if(i<17)b.className='pass';if(i>=30)b.classList.add('state');b.style.transitionDelay=(reduce?0:i*35)+'ms';bx.appendChild(b)}
+requestAnimationFrame(()=>setTimeout(()=>bx.classList.add('on'),150));
+
+// English glosses inside data strings: [[text]] becomes <span class="en">(text)</span>.
+const gl=s=>s.replace(/\[\[(.+?)\]\]/g,'<span class="en">($1)</span>');
+
+// timeline: [year, German title, English title, note] or ['era', German, English]
+const T=[
+ ['era','1933 – 1945: Nationalsozialismus (Diktatur)','1933 to 1945: National Socialism (dictatorship)'],
+ ['1933','Hitler wird Reichskanzler','Hitler becomes Reich Chancellor','Nazis in power 1933 bis [[to]] 1945. No free elections, parties banned.'],
+ ['1938','9. November: Synagogen und jüdische Geschäfte zerstört','9 November: synagogues and Jewish shops destroyed','Pogrom night.'],
+ ['1939','Zweiter Weltkrieg beginnt','Second World War begins','War 1939 bis [[to]] 1945.'],
+ ['1944','20. Juli: Stauffenberg, Attentat auf Hitler','20 July: Stauffenberg, attempt on Hitler’s life','Assassination attempt.'],
+ ['1945','8. Mai: Ende des Krieges in Europa','8 May: end of the war in Europe','bedingungslose Kapitulation [[unconditional surrender]].'],
+ ['era','1945 – 1989: geteiltes Deutschland','1945 to 1989: divided Germany'],
+ ['1948','Luftbrücke nach West-Berlin (1948/49)','Airlift to West Berlin (1948/49)','The Soviet Union blocked all land routes.'],
+ ['1949','Bundesrepublik + DDR gegründet, Grundgesetz','Federal Republic + GDR founded, Basic Law (constitution)','Both states and the constitution in the same year. First chancellor: Konrad Adenauer.'],
+ ['1953','17. Juni: Aufstand in der DDR','17 June: uprising in the GDR','Strikes and uprising.'],
+ ['50er','Wirtschaftswunder','economic miracle','In the 1950s. Gastarbeiter [[guest workers]] come, first from Italien [[Italy]].'],
+ ['1957','Römische Verträge → EWG','Treaties of Rome → EEC','Start of today’s EU. Germany is a founding member.'],
+ ['1961','Mauer in Berlin gebaut','Wall built in Berlin','Built by the DDR [[GDR]]. Berlin divided 1961 bis [[to]] 1989.'],
+ ['1970','Willy Brandt: Kniefall in Warschau','Willy Brandt kneels in Warsaw','Asked Poland and Polish Jews for forgiveness. Ostverträge [[treaties with the East]].'],
+ ['1989','Mauerfall · Montagsdemonstrationen','fall of the Wall · Monday demonstrations','“Wir sind das Volk” [[We are the people]]. The Wall opens on 9 November.'],
+ ['era','1990 – heute: Einheit','1990 to today: unity'],
+ ['1990','3. Oktober: Tag der Deutschen Einheit','3 October: Day of German Unity','DDR [[GDR]] joins the Bundesrepublik [[Federal Republic]]. Helmut Kohl = Kanzler der Einheit [[chancellor of unity]]. Borders as today.'],
+ ['2002','Euro als Bargeld','euro as cash','EU today: 27 members.'],
+];
+const tl=$('#tl');
+T.forEach(r=>{let el=document.createElement('div');
+ if(r[0]==='era'){el.className='era reveal';el.innerHTML=`${r[1]}<span class="en">${r[2]}</span>`}
+ else{el.className='ev reveal';el.innerHTML=`<span class="y">${r[0]}</span> <span class="t">${r[1]}</span><span class="en tt">${r[2]}</span><span class="e">${gl(r[3])}</span>`}
+ tl.appendChild(el)});
+
+// flip cards: [German key, English key, value, English value or '']
+const N=[
+ ['Bundestag gewählt für …','Bundestag elected for …','4 Jahre','4 years'],['Landtag / Berlin gewählt für …','state parliament / Berlin elected for …','5 Jahre','5 years'],
+ ['Europaparlament gewählt für …','European Parliament elected for …','5 Jahre','5 years'],['Wählen (Bundestag) ab …','vote (Bundestag) from age …','18',''],
+ ['volljährig ab …','adult from age …','18',''],['strafmündig ab …','criminally responsible from age …','14',''],
+ ['Religionsunterricht: Eltern entscheiden bis …','religion class: parents decide until age …','14',''],['Kindergartenplatz ab …','right to a kindergarten place from age …','3 Jahre','3 years'],
+ ['Bundesländer','federal states','16',''],['EU-Mitgliedstaaten','EU member states','27',''],
+ ['Einwohner Deutschlands','population of Germany','84 Mio.','84 million'],['5 %-Hürde','5 % hurdle: minimum to enter the Bundestag','5 %',''],
+ ['Nachtruhe ab …','quiet hours (night) from …','22 Uhr','10 pm'],['Trennungsjahr','year of separation before a divorce','1 Jahr','1 year'],
+ ['Jüdisches Leben seit …','Jewish life in Germany since …','≈ 1700 Jahre','about 1700 years'],['Holocaust leugnen','denying the Holocaust','bis 5 Jahre Haft','up to 5 years in prison'],
+ ['27. Januar','27 January: official day of remembrance','Opfer des NS','victims of National Socialism'],['Führerschein-Theorie','driving theory test: in how many languages','mehr als 10','more than 10'],
+];
+const cards=$('#cards');
+N.forEach(([k,ke,v,ve])=>{const b=document.createElement('button');b.className='flip';b.setAttribute('aria-pressed','false');
+ b.innerHTML=`<div class="f"><div class="s"><span class="k">${k}</span><small class="en">${ke}</small></div><div class="s b"><span><span class="v">${v}</span>${ve?`<small class="en">${ve}</small>`:''}</span><small>${k}</small></div></div>`;
+ b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');cards.appendChild(b)});
+
+// offices: [English situation, German answer, English answer]
+const OF=[
+ ['You move house (umziehen) and must register','Einwohnermeldeamt','residents’ registration office'],['You want to get married (heiraten)','Standesamt','registry office'],
+ ['Parenting problems, or a child is beaten or hungry','Jugendamt','youth welfare office'],['You want Elterngeld (parental allowance)','Antrag bei der Elterngeldstelle','apply at the parental allowance office'],
+ ['Your boss fired you unfairly','Arbeitsgericht (Kündigungsschutzklage)','labor court (claim against unfair dismissal)'],['Problems with your boss, help inside the company','Betriebsrat','works council'],
+ ['Who do trade unions (Gewerkschaften) represent?','Arbeitnehmer','employees'],['You need legal advice / someone in court','Rechtsanwalt','lawyer'],
+ ['The tax office made a wrong decision','Einspruch einlegen','file an objection'],['An office sent you a wrong bill','Widerspruch einlegen','file an objection'],
+ ['An official treated you badly','beim Behördenleiter beschweren','complain to the head of the office'],['You bought a broken TV','reklamieren','complain to the shop about the fault'],
+ ['You want to open a restaurant','Gaststättenerlaubnis','restaurant license'],['Abitur as an adult','Abendgymnasium','evening school for the Abitur'],
+ ['Looking for an apprenticeship','BIZ (Berufsinformationszentrum)','career information center'],['Further education for adults','Volkshochschule','adult education center'],
+ ['Office of the Gemeinde (town hall)','Ordnungsamt','public order office'],['Pregnant: legal protection before/after birth','Mutterschutz','maternity protection'],
+];
+const ofs=$('#offices');
+OF.forEach(([q,a,e])=>{const d=document.createElement('details');d.innerHTML=`<summary>${q}</summary><div class="a">${a}<span class="en">${e}</span></div>`;ofs.appendChild(d)});
+
+// picture gallery: [file, German title, English title, note]
+const P=[
+ ['q279.1a549501.png','Flagge der EU','flag of the EU','circle of 12 gold stars on blue'],
+ ['q56-q99.42b88c95.png','Wappen BRD = 1 · Wappen DDR = 4','coat of arms of the FRG (West Germany) = 1 · of the GDR (East Germany) = 4','BRD: black eagle. DDR: hammer + compass in a wheat wreath.'],
+ ['q148.197dc41c.png','Bundestag in Berlin','federal parliament in Berlin','the Reichstag building with the glass dome'],
+ ['q212.75bffc4d.png','Gültiger Stimmzettel = 1','valid ballot paper = 1','exactly one cross left, one cross right'],
+];
+const pg=$('#picgrid');
+P.forEach(([f,t,te,d])=>{const fi=document.createElement('figure');fi.className='reveal';fi.innerHTML=`<img src="img/${f}" alt="${t} (${te})" loading="lazy"><figcaption><b>${t}</b><span class="en">${te}</span><span class="pd">${d}</span></figcaption>`;pg.appendChild(fi)});
+
+// English toggle. The head script sets html.no-en before paint; this keeps the button and storage in sync.
+{
+ const H=document.documentElement, btn=$('#entog'), KEY='lid-en-v1';
+ let seq=0;
+ const label=on=>{btn.setAttribute('aria-pressed',String(on));btn.querySelector('b').textContent=on?'on':'off'};
+ label(!H.classList.contains('no-en'));
+ btn.onclick=()=>{
+  const on=btn.getAttribute('aria-pressed')!=='true', my=++seq;
+  label(on);
+  try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}
+  if(reduce){H.classList.toggle('no-en',!on);return}
+  if(on){H.classList.add('en-fade');H.classList.remove('no-en');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(my===seq)H.classList.remove('en-fade')}))}
+  else{H.classList.add('en-fade');setTimeout(()=>{if(my===seq){H.classList.add('no-en');H.classList.remove('en-fade')}},200)}
+ };
+}
+
+document.querySelectorAll('#seats .bl i').forEach((b,i)=>b.style.transitionDelay=(reduce?0:80+i*22)+'ms');
+document.querySelectorAll('.reveal,#demo,#diagram,#seats .votes,#seats .hemi').forEach(e=>io.observe(e));
+
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
