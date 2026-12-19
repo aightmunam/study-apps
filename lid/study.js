@@ -587,6 +587,7 @@
     const terms = bQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
     return ALL.filter(q => {
       const r = P.get(q.id);
+      if (bFilter !== 'other' && !inScope(q)) return false; // only your states, unless you pick Other states
       switch (bFilter) {
         case 'gen': if (q.st) return false; break;
         case 'home': if (q.st !== settings.home) return false; break;
@@ -604,13 +605,14 @@
   }
   function drawList() {
     const list = browseList(); const ul = $('#s-list');
-    $('#s-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'}`;
+    const scope = bFilter === 'other' ? stateName(bState) : ['general', stateName(settings.home), settings.extra && stateName(settings.extra)].filter(Boolean).join(' + ');
+    $('#s-count').textContent = `${list.length} question${list.length === 1 ? '' : 's'} · ${scope}`;
     ul.innerHTML = list.slice(0, bLimit).map(q => `<li><button type="button" class="s-row" data-id="${esc(q.id)}">${dot(q.id)}<span><span lang="de">${esc(q.q)}</span><small${langAttr()}>${esc(tr(q).q)}</small></span><span class="s-side">${q.img ? 'picture · ' : ''}${q.verified ? '' : '<span class="s-tag">unverified</span> '}${esc(q.st || 'G')} · ${esc(boxLabel(q.id))}</span></button></li>`).join('');
     ul.querySelectorAll('.s-row').forEach(b => { b.onclick = () => openCard(b.dataset.id); });
     $('#s-more').parentElement.hidden = list.length <= bLimit;
     $('#s-rand').disabled = !list.length;
     const bn = [0, 0, 0, 0, 0, 0];
-    ALL.forEach(q => { const r = P.get(q.id); if (r && r.seen) bn[r.box]++; });
+    ALL.forEach(q => { const r = P.get(q.id); if (r && r.seen && inScope(q)) bn[r.box]++; });
     root.querySelectorAll('#s-browse .s-bn').forEach(s => { s.textContent = bn[+s.dataset.bn]; });
   }
   const dlg = $('#s-dlg');
