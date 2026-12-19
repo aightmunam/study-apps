@@ -439,7 +439,7 @@
       <label class="s-field">Hint language <select id="s-lang">${LANGS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
     </div>
     ${VIEWS.map(([k]) => `<div class="s-panel s-view" id="s-${k}" hidden></div>`).join('')}
-    <dialog class="s-dlg" id="s-dlg" aria-label="Question"><div class="s-panel"><div class="s-dlgbar"><button type="button" class="btn ghost" id="s-close">Close</button></div><div id="s-dlgbody"></div></div></dialog>`;
+    <dialog class="s-dlg" id="s-dlg" aria-label="Question"><div class="s-panel"><div class="s-dlgbar"><button type="button" class="btn" id="s-next" hidden>Next random</button><button type="button" class="btn ghost" id="s-close">Close</button></div><div id="s-dlgbody"></div></div></dialog>`;
   const $ = s => root.querySelector(s);
   let view = 'dash';
   const FILLER = /^Wichtige Frage für das Leben in Deutschland\.?$/;
@@ -570,7 +570,8 @@
       <label class="s-search"><span class="s-small">Search German or ${esc(LANGS.find(l => l[0] === settings.lang)[1])}</span><input type="search" id="s-q" value="${esc(bQuery)}" placeholder="for example Wappen, nicht, 1949" autocomplete="off"></label>
       <div class="s-filters" role="group" aria-label="Filter">${f.map(([k, n]) => `<button type="button" class="s-chip" data-f="${k}" aria-pressed="${bFilter === k}">${esc(n)}</button>`).join('')}
         <select id="s-other" aria-label="Other state"${bFilter === 'other' ? '' : ' hidden'}>${others.map(k => `<option value="${k}"${k === bState ? ' selected' : ''}>${esc(STATES[k])}</option>`).join('')}</select></div>
-      <p class="s-small" id="s-count" aria-live="polite"></p>
+      <div class="s-filters s-boxes" role="group" aria-label="Filter by box"><span class="s-small">Box</span>${[1, 2, 3, 4, 5].map(n => `<button type="button" class="s-chip" data-f="b${n}" aria-pressed="${bFilter === 'b' + n}" aria-label="Box ${n}">${dotB(n)}${n}<span class="s-bn" data-bn="${n}"></span></button>`).join('')}</div>
+      <div class="s-countrow"><p class="s-small" id="s-count" aria-live="polite"></p><button type="button" class="btn ghost" id="s-rand">Random question</button></div>
       <ul class="s-list" id="s-list"></ul>
       <div class="s-more"><button type="button" class="btn ghost" id="s-more">Show more</button></div>`;
     const input = $('#s-q');
@@ -579,6 +580,7 @@
     chips.forEach(b => { b.onclick = () => { bFilter = b.dataset.f; bLimit = 30; chips.forEach(x => x.setAttribute('aria-pressed', x === b)); $('#s-other').hidden = bFilter !== 'other'; drawList(); }; });
     $('#s-other').onchange = e => { bState = e.target.value; bLimit = 30; drawList(); };
     $('#s-more').onclick = () => { bLimit += 30; drawList(); };
+    $('#s-rand').onclick = () => openRandom();
     drawList();
   }
   function browseList() {
@@ -592,6 +594,7 @@
         case 'weak': if (!r || !r.wrong || (r.box > 2 && r.right > r.wrong)) return false; break;
         case 'new': if (r && r.seen) return false; break;
         case 'pic': if (!q.img) return false; break;
+        default: if (bFilter[0] === 'b' && (!r || !r.seen || r.box !== +bFilter.slice(1))) return false;
       }
       if (!terms.length) return true;
       const t = tr(q);
@@ -605,13 +608,36 @@
     ul.innerHTML = list.slice(0, bLimit).map(q => `<li><button type="button" class="s-row" data-id="${esc(q.id)}">${dot(q.id)}<span><span lang="de">${esc(q.q)}</span><small${langAttr()}>${esc(tr(q).q)}</small></span><span class="s-side">${q.img ? 'picture · ' : ''}${q.verified ? '' : '<span class="s-tag">unverified</span> '}${esc(q.st || 'G')} · ${esc(boxLabel(q.id))}</span></button></li>`).join('');
     ul.querySelectorAll('.s-row').forEach(b => { b.onclick = () => openCard(b.dataset.id); });
     $('#s-more').parentElement.hidden = list.length <= bLimit;
+    $('#s-rand').disabled = !list.length;
+    const bn = [0, 0, 0, 0, 0, 0];
+    ALL.forEach(q => { const r = P.get(q.id); if (r && r.seen) bn[r.box]++; });
+    root.querySelectorAll('#s-browse .s-bn').forEach(s => { s.textContent = bn[+s.dataset.bn]; });
   }
   const dlg = $('#s-dlg');
   let dlgCard = null;
-  function openCard(id) {
+  // Random: draw from the list that the filters and search show now. No repeat until each one was drawn.
+  let rBag = [], rKey = '';
+  function openRandom() {
+    const ids = browseList().map(q => q.id);
+    if (!ids.length) return;
+    const key = [bFilter, bState, bQuery].join('|'); // a new filter or search starts a new round
+    if (key !== rKey) { rKey = key; rBag = []; }
+    const now = new Set(ids);
+    rBag = rBag.filter(id => now.has(id));
+    if (!rBag.length) {
+      rBag = ids.filter(id => !dlgCard || id !== dlgCard.id || ids.length === 1);
+      for (let i = rBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rBag[i], rBag[j]] = [rBag[j], rBag[i]]; }
+    }
+    openCard(rBag.pop(), true);
+  }
+  $('#s-next').onclick = () => openRandom();
+  function openCard(id, random = false) {
     const q = BY_ID.get(id);
     dlgCard = Card(q, { shuffle: true, why: true, onDone: () => { if (view === 'browse') drawList(); } });
+    dlgCard.id = id;
+    $('#s-next').hidden = !random;
     const body = $('#s-dlgbody'); body.innerHTML = ''; body.appendChild(dlgCard.el);
+    if (dlg.open) { dlg.scrollTop = 0; return; }
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
   $('#s-close').onclick = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
